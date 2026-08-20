@@ -1,0 +1,185 @@
+# ==========================================
+# HBase Product Management
+# ==========================================
+
+# Start HBase
+start-hbase.sh
+
+# Open HBase Shell
+hbase shell
+
+
+# ==========================================
+# 1. CREATE TABLE
+# ==========================================
+
+create 'products', 'info', 'inventory'
+
+
+# ==========================================
+# 2. INSERT PRODUCTS
+# ==========================================
+
+put 'products', 'P001', 'info:name', 'Galaxy A56'
+put 'products', 'P001', 'info:category', 'Smartphone'
+put 'products', 'P001', 'info:brand', 'Samsung'
+put 'products', 'P001', 'info:price', '39999'
+put 'products', 'P001', 'info:rating', '4.5'
+put 'products', 'P001', 'inventory:stock', '25'
+put 'products', 'P001', 'inventory:status', 'Available'
+
+put 'products', 'P002', 'info:name', 'iPhone 15'
+put 'products', 'P002', 'info:category', 'Smartphone'
+put 'products', 'P002', 'info:brand', 'Apple'
+put 'products', 'P002', 'info:price', '59999'
+put 'products', 'P002', 'info:rating', '4.7'
+put 'products', 'P002', 'inventory:stock', '18'
+put 'products', 'P002', 'inventory:status', 'Available'
+
+put 'products', 'P003', 'info:name', 'Inspiron 15'
+put 'products', 'P003', 'info:category', 'Laptop'
+put 'products', 'P003', 'info:brand', 'Dell'
+put 'products', 'P003', 'info:price', '54990'
+put 'products', 'P003', 'info:rating', '4.3'
+put 'products', 'P003', 'inventory:stock', '12'
+put 'products', 'P003', 'inventory:status', 'Available'
+
+put 'products', 'P004', 'info:name', 'WH-1000XM5'
+put 'products', 'P004', 'info:category', 'Headphones'
+put 'products', 'P004', 'info:brand', 'Sony'
+put 'products', 'P004', 'info:price', '29990'
+put 'products', 'P004', 'info:rating', '4.6'
+put 'products', 'P004', 'inventory:stock', '8'
+put 'products', 'P004', 'inventory:status', 'Low Stock'
+
+put 'products', 'P005', 'info:name', 'Watch 4'
+put 'products', 'P005', 'info:category', 'Smartwatch'
+put 'products', 'P005', 'info:brand', 'Samsung'
+put 'products', 'P005', 'info:price', '24999'
+put 'products', 'P005', 'info:rating', '4.4'
+put 'products', 'P005', 'inventory:stock', '30'
+put 'products', 'P005', 'inventory:status', 'Available'
+
+put 'products', 'P006', 'info:name', 'AirPods Pro 2'
+put 'products', 'P006', 'info:category', 'Earbuds'
+put 'products', 'P006', 'info:brand', 'Apple'
+put 'products', 'P006', 'info:price', '24900'
+put 'products', 'P006', 'info:rating', '4.8'
+put 'products', 'P006', 'inventory:stock', '5'
+put 'products', 'P006', 'inventory:status', 'Low Stock'
+
+put 'products', 'P007', 'info:name', 'Redmi Note 14'
+put 'products', 'P007', 'info:category', 'Smartphone'
+put 'products', 'P007', 'info:brand', 'Xiaomi'
+put 'products', 'P007', 'info:price', '17999'
+put 'products', 'P007', 'info:rating', '4.2'
+put 'products', 'P007', 'inventory:stock', '42'
+put 'products', 'P007', 'inventory:status', 'Available'
+
+put 'products', 'P008', 'info:name', 'IdeaPad Slim 5'
+put 'products', 'P008', 'info:category', 'Laptop'
+put 'products', 'P008', 'info:brand', 'Lenovo'
+put 'products', 'P008', 'info:price', '62990'
+put 'products', 'P008', 'info:rating', '4.5'
+put 'products', 'P008', 'inventory:stock', '7'
+put 'products', 'P008', 'inventory:status', 'Low Stock'
+
+put 'products', 'P009', 'info:name', 'Power Bank 20K'
+put 'products', 'P009', 'info:category', 'Accessories'
+put 'products', 'P009', 'info:brand', 'Mi'
+put 'products', 'P009', 'info:price', '1999'
+put 'products', 'P009', 'info:rating', '4.1'
+put 'products', 'P009', 'inventory:stock', '50'
+put 'products', 'P009', 'inventory:status', 'Available'
+
+put 'products', 'P010', 'info:name', 'MX Master 3S'
+put 'products', 'P010', 'info:category', 'Mouse'
+put 'products', 'P010', 'info:brand', 'Logitech'
+put 'products', 'P010', 'info:price', '8995'
+put 'products', 'P010', 'info:rating', '4.7'
+put 'products', 'P010', 'inventory:stock', '15'
+put 'products', 'P010', 'inventory:status', 'Available'
+
+
+# ==========================================
+# 3. VIEW COMPLETE TABLE
+# ==========================================
+
+scan 'products'
+
+
+# ==========================================
+# 4. GET A PRODUCT
+# ==========================================
+
+get 'products', 'P003'
+
+
+# ==========================================
+# 5. GET SELECTED COLUMNS
+# ==========================================
+
+get 'products', 'P003', {COLUMN => ['info:name', 'info:price']}
+
+
+# ==========================================
+# 6. SCAN INFO COLUMN FAMILY
+# ==========================================
+
+scan 'products', {COLUMN => 'info'}
+
+
+# ==========================================
+# 7. SCAN INVENTORY COLUMN FAMILY
+# ==========================================
+
+scan 'products', {COLUMN => 'inventory'}
+
+
+# ==========================================
+# 8. RANGE SCAN
+# ==========================================
+
+scan 'products', {STARTROW => 'P003', STOPROW => 'P008'}
+
+
+# ==========================================
+# 9. UPDATE PRODUCT STOCK
+# ==========================================
+
+put 'products', 'P001', 'inventory:stock', '20'
+
+
+# ==========================================
+# 10. ADD SUPPLIER COLUMN
+# ==========================================
+
+put 'products', 'P003', 'info:supplier', 'Dell India'
+
+
+# ==========================================
+# 11. DELETE A COLUMN
+# ==========================================
+
+delete 'products', 'P003', 'info:rating'
+
+
+# ==========================================
+# 12. DELETE COMPLETE ROW
+# ==========================================
+
+deleteall 'products', 'P010'
+
+
+# ==========================================
+# 13. COUNT PRODUCTS
+# ==========================================
+
+count 'products'
+
+
+# ==========================================
+# 14. DESCRIBE TABLE
+# ==========================================
+
+describe 'products'
